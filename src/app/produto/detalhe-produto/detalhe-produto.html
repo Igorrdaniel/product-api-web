@@ -1,0 +1,13 @@
+<div class="detalhe-container" *ngIf="data" align="center">
+  <h2>Detalhes do Produto</h2>
+
+  <p><strong>Nome:</strong> {{ data.produto.nome }}</p>
+  <p><strong>Descrição:</strong> {{ data.produto.descricao || 'Não informada' }}</p>
+  <p><strong>Preço:</strong> R$ {{ data.produto.preco.toFixed(2) }}</p>
+  <p><strong>Quantidade:</strong> {{ data.produto.quantidade }}</p>
+  <p><strong>Criado em:</strong> {{ data.produto.createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+
+  <div class="button-group">
+    <button mat-raised-button color="primary" (click)="onFechar()">Fechar</button>
+  </div>
+</div>

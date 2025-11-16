@@ -1,0 +1,38 @@
+<mat-table [dataSource]="dataSource" class="mat-elevation-z8" (load)="carregando">
+  <ng-container matColumnDef="nome">
+    <mat-header-cell *matHeaderCellDef>Nome</mat-header-cell>
+    <mat-cell *matCellDef="let produto">{{ produto.nome }}</mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="descricao">
+    <mat-header-cell *matHeaderCellDef>Descrição</mat-header-cell>
+    <mat-cell *matCellDef="let produto">{{ produto.descricao }}</mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="preco">
+    <mat-header-cell *matHeaderCellDef>Preço</mat-header-cell>
+    <mat-cell *matCellDef="let produto">{{ produto.preco }}</mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="quantidade">
+    <mat-header-cell *matHeaderCellDef>Quantidade</mat-header-cell>
+    <mat-cell *matCellDef="let produto">{{ produto.quantidade }}</mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="acoes">
+    <mat-header-cell *matHeaderCellDef>Ações</mat-header-cell>
+    <mat-cell *matCellDef="let produto">
+      <button mat-button (click)="onAbrirDetalhe(produto)">Detalhe</button>
+      <button mat-button [routerLink]="['/editar', produto.id]">Editar</button>
+      <button mat-icon-button color="warn"
+              (click)="onExcluir(produto.id)"
+              [disabled]="!produto.id || !isValidUUID(produto.id)"
+              matTooltip="Excluir">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </mat-cell>
+  </ng-container>
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+</mat-table>
+<button mat-raised-button color="primary" [routerLink]="['/novo']">Novo Produto</button>
