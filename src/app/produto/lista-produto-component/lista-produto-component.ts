@@ -9,8 +9,7 @@ import {
   MatHeaderRowDef,
   MatRow,
   MatRowDef,
-  MatTable,
-  MatTableDataSource
+  MatTable
 } from '@angular/material/table';
 import {Produto} from '../model/produto';
 import {ProdutoService} from '../service/produto-service';
