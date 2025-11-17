@@ -1,25 +1,25 @@
-<div class="form-container mat-elevation-z2">
+<div class="form-container  mat-elevation-z2" style="padding: 20px">
   <h2>{{ id ? 'Editar Produto' : 'Novo Produto' }}</h2>
 
-  <form [formGroup]="form" (ngSubmit)="onSalvar()">
-    <mat-form-field appearance="outline" class="full-width">
+  <form [formGroup]="form" (ngSubmit)="onSalvar()" style="display: flex; flex-direction: column; gap: 16px; align-items: initial">
+    <mat-form-field appearance="outline" class="full-width" style="width: 50%">
       <mat-label>Nome</mat-label>
       <input matInput formControlName="nome" required>
       <mat-error *ngIf="form.get('nome')?.hasError('required')">Nome é obrigatório</mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline" class="full-width" style="width: 50%">
       <mat-label>Descrição</mat-label>
       <textarea matInput formControlName="descricao"></textarea>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline" class="full-width" style="width: 50%">
       <mat-label>Preço</mat-label>
       <input matInput type="number" formControlName="preco" required>
       <mat-error *ngIf="form.get('preco')?.hasError('required')">Preço é obrigatório</mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline" class="full-width" style="width: 50%">
       <mat-label>Quantidade</mat-label>
       <input matInput type="number" formControlName="quantidade" required>
       <mat-error *ngIf="form.get('quantidade')?.hasError('required')">Quantidade é obrigatória</mat-error>

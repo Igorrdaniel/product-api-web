@@ -21,7 +21,6 @@ import {MatDialog} from '@angular/material/dialog';
 import {DetalheProduto} from '../detalhe-produto/detalhe-produto';
 import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
-import {isValidUUID} from '../utils/uuid.validator';
 
 @Component({
   selector: 'app-lista-produto-component',
@@ -46,7 +45,7 @@ import {isValidUUID} from '../utils/uuid.validator';
   styleUrl: './lista-produto-component.css',
 })
 export class ListaProdutoComponent implements OnInit {
-  protected dataSource = new MatTableDataSource<Produto>();
+  protected produtos: Array<Produto> = [];
   protected displayedColumns: string[] = ['nome', 'preco', 'quantidade', 'acoes'];
   protected carregando = false;
 
@@ -59,33 +58,33 @@ export class ListaProdutoComponent implements OnInit {
       take(1),
       finalize(() => (this.carregando = false))
     ).subscribe({
-      next: produtos => this.dataSource.data = produtos,
+      next: produtos => this.produtos = produtos,
       error: err => console.error('Erro ao carregar os produtos:', err)
     });
   }
 
-  onAbrirDetalhe(produto: Produto): void {
+  protected onAbrirDetalhe(produto: Produto): void {
     this.dialog.open(DetalheProduto, {
       width: '400px',
       data: {produto}
     })
   }
 
-  onExcluir(id: string): void {
-    if (!id || !isValidUUID(id)) {
-      console.error('Tentativa de exclusão com ID inválido:', id);
-      return;
-    }
+  protected onExcluir(id: string): void {
+    this.carregando = true;
 
     if (confirm('Tem certeza que deseja excluir este produto?')) {
-      this.produtoService.excluir(id).subscribe({
-          next: () => this.ngOnInit(),
-          error: (err) => console.error('Erro ao excluir:', err)
+      this.produtoService.excluir(id)
+        .pipe(
+          take(1),
+          finalize(() => {
+            this.carregando = false;
+          })
+        ).subscribe(() => {
+          this.ngOnInit();
+          this.produtos.splice(1)
         }
       );
     }
   }
-
-
-  protected readonly isValidUUID = isValidUUID;
 }

@@ -1,4 +1,8 @@
-<mat-table [dataSource]="dataSource" class="mat-elevation-z8" (load)="carregando">
+<div style="padding: 20px">
+
+  <h2>{{ 'Produtos' }}</h2>
+
+<mat-table [dataSource]="produtos" class="mat-elevation-z8">
   <ng-container matColumnDef="nome">
     <mat-header-cell *matHeaderCellDef>Nome</mat-header-cell>
     <mat-cell *matCellDef="let produto">{{ produto.nome }}</mat-cell>
@@ -26,7 +30,7 @@
       <button mat-button [routerLink]="['/editar', produto.id]">Editar</button>
       <button mat-icon-button color="warn"
               (click)="onExcluir(produto.id)"
-              [disabled]="!produto.id || !isValidUUID(produto.id)"
+              [disabled]="!produto.id"
               matTooltip="Excluir">
         <mat-icon>delete</mat-icon>
       </button>
@@ -36,3 +40,4 @@
   <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
 </mat-table>
 <button mat-raised-button color="primary" [routerLink]="['/novo']">Novo Produto</button>
+</div>

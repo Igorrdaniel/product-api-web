@@ -5,4 +5,5 @@ export interface Produto {
   preco: number;
   quantidade: number;
   createdAt: string;
+  excluindo?: boolean;
 }
